@@ -14,9 +14,13 @@ export const metadata: Metadata = {
 
 interface RootLayoutProps {
   children: ReactNode;
+  modal: ReactNode;
 }
 
-const RootLayout = ({ children }: RootLayoutProps) => {
+const RootLayout = ({
+  children,
+  modal,
+}: RootLayoutProps) => {
   return (
     <html lang="en">
       <body>
@@ -24,6 +28,8 @@ const RootLayout = ({ children }: RootLayoutProps) => {
           <Header />
 
           {children}
+
+          {modal}
 
           <Footer />
         </TanStackProvider>
