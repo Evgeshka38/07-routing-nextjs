@@ -1,19 +1,21 @@
 import type { ReactNode } from 'react';
-import css from "./LayoutNotes.module.css"
+
+import css from './LayoutNotes.module.css';
 
 interface NotesFilterLayoutProps {
+  children: ReactNode;
   sidebar: ReactNode;
-  notes: ReactNode;
 }
 
 const NotesFilterLayout = ({
+  children,
   sidebar,
-  notes,
 }: NotesFilterLayoutProps) => {
   return (
-    <main>
+    <main className={css.container}>
       {sidebar}
-      {notes}
+
+      {children}
     </main>
   );
 };

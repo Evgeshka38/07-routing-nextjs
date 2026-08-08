@@ -8,13 +8,15 @@ import { fetchNoteById } from '@/lib/api';
 
 import NoteDetailsClient from './NoteDetails.client';
 
-interface NoteDetailsProps {
+interface NoteDetailsPageProps {
   params: Promise<{
     id: string;
   }>;
 }
 
-const NoteDetails = async ({ params }: NoteDetailsProps) => {
+const NoteDetailsPage = async ({
+  params,
+}: NoteDetailsPageProps) => {
   const { id } = await params;
 
   const queryClient = new QueryClient();
@@ -31,4 +33,4 @@ const NoteDetails = async ({ params }: NoteDetailsProps) => {
   );
 };
 
-export default NoteDetails;
+export default NoteDetailsPage;
