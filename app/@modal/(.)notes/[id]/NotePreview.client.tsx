@@ -8,16 +8,23 @@ import { fetchNoteById } from '@/lib/api';
 
 import css from './NotePreview.module.css';
 
-interface NotePreviewProps {
+interface NotePreviewClientProps {
   id: string;
 }
 
-const NotePreview = ({ id }: NotePreviewProps) => {
+const NotePreviewClient = ({
+  id,
+}: NotePreviewClientProps) => {
   const router = useRouter();
 
-  const { data: note, isLoading, error } = useQuery({
+  const {
+    data: note,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: ['note', id],
-    queryFn: () => fetchNoteById(id),
+      queryFn: () => fetchNoteById(id),
+      refetchOnMount: false,
   });
 
   const handleClose = () => {
@@ -50,9 +57,7 @@ const NotePreview = ({ id }: NotePreviewProps) => {
 
           <p className={css.tag}>{note.tag}</p>
 
-          <p className={css.content}>
-            {note.content}
-          </p>
+          <p className={css.content}>{note.content}</p>
 
           <p className={css.date}>
             {new Date(note.createdAt).toLocaleDateString()}
@@ -63,4 +68,4 @@ const NotePreview = ({ id }: NotePreviewProps) => {
   );
 };
 
-export default NotePreview;
+export default NotePreviewClient;

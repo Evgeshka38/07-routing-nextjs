@@ -4,8 +4,9 @@ import {
   QueryClient,
 } from '@tanstack/react-query';
 
-import NotePreview from '@/components/NotePreview/NotePreview';
 import { fetchNoteById } from '@/lib/api';
+
+import NotePreviewClient from './NotePreview.client';
 
 interface NotePreviewPageProps {
   params: Promise<{
@@ -27,7 +28,7 @@ const NotePreviewPage = async ({
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <NotePreview id={id} />
+      <NotePreviewClient id={id} />
     </HydrationBoundary>
   );
 };
